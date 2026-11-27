@@ -1,0 +1,31 @@
+name: Auto-Update Website News
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Spustí se automaticky každých 6 hodin
+  workflow_dispatch:      # Umožní ruční spuštění na GitHubu
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run news updater script
+        run: python scripts/update_news.py
+
+      - name: Commit and push if changed
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update news.json" && git push)
