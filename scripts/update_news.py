@@ -3,7 +3,7 @@ import urllib.request
 from datetime import datetime
 
 # Tvoje uživatelské jméno nebo ID na Modrinthu (uprav podle svého profilu na Modrinthu)
-MODRINTH_USER = "Wery" 
+MODRINTH_USER = "w2kbDLs3" 
 OUTPUT_FILE = "news.json"
 
 # Pevné/manuální novinky pro Farming Simulator (které nemají veřejné API)
