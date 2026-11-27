@@ -153,9 +153,9 @@ div.container > div:hover {
 }
 
 div.container > div img {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
+    width: 100%;  
+    height: auto;
+    object-fit: unset;
     border-radius: 8px;
     margin-bottom: 12px;
 }
