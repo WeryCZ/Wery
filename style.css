@@ -19,255 +19,285 @@
     font-style: italic;
 }
 
-/* body */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    font-size: 14px;
+    font-size: 15px;
     font-family: "Poppins", Arial, sans-serif;
-    line-height: 1.5;
+    line-height: 1.6;
     background-image: url("background.jpg");
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
     background-position: center;
-}
-
-/* header */
-header {
-    height: 100px;
-    width: 50%;
-    background-color: white;
-    color: black;
+    min-height: 100vh;
     display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    margin: 0 auto;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    flex-direction: column;
+    padding: 20px 15px;
+    color: #1a1a1a;
 }
 
-/* nav */
+/* Header & Navigace */
+header {
+    width: 100%;
+    max-width: 960px;
+    min-height: 85px;
+    background-color: rgba(255, 255, 255, 0.96);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 35px;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+header h1 {
+    font-size: 2em;
+    letter-spacing: 1px;
+}
+
 nav ul {
     list-style-type: none;
     display: flex;
     align-items: center;
-    height: 100%;
-    justify-content: space-around;
-    position: relative;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 nav ul a {
     position: relative;
     text-decoration: none;
-    color: black;
+    color: #1a1a1a;
     text-transform: uppercase;
     font-weight: bold;
-    font-size: 1.2em;
-    padding: 0 25px;
-    display: flex;
-    align-items: center;
-    height: 100%;
-    transition: color 0.3s ease; 
-    border-bottom: 2px solid transparent;
+    font-size: 1.05em;
+    padding: 10px 16px;
+    display: inline-block;
+    transition: color 0.3s ease;
 }
 
 nav ul a::after {
     content: "";
     position: absolute;
-    left: 10%;
-    bottom: 0;
+    left: 15%;
+    bottom: 4px;
     width: 0;
-    height: 2px;
-    background-color: green;
+    height: 3px;
+    background-color: #2e7d32;
+    border-radius: 2px;
     transition: width 0.3s ease;
 }
 
-nav ul a:hover::after, nav ul a.active::after {
-    width: 80%;
-    left: 10%;
+nav ul a:hover::after,
+nav ul a.active::after {
+    width: 70%;
 }
 
-/* article */
+/* Hlavní obsah */
+main {
+    flex: 1;
+    width: 100%;
+}
+
 article {
     margin: 30px auto;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    width: 35%;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    width: 100%;
+    max-width: 840px;
+    padding: 25px;
     text-align: center;
 }
 
-/* div title */
 .title {
     text-align: center;
+    margin-bottom: 10px;
+    padding: 10px 0;
+}
+
+.title h2 {
     font-size: 2em;
     font-weight: bold;
-    margin: 0 auto;
-    padding: 20px 0 20px 0;
+    color: #111;
 }
 
-/* div container */
+/* Grid karet (Novinky a Moje práce) */
 div.container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: minmax(200px, auto);
-    gap: 10px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-div.first {
-    grid-column: 1;
-    grid-row: 1;
-    text-align: center;
-}
-
-div.second {
-    grid-column: 2;
-    grid-row: 1;
-    text-align: center;
-}
-
-div.third {
-    grid-column: 1;
-    grid-row: 2;
-    text-align: center;
-}
-
-div.fourth {
-    grid-column: 2;
-    grid-row: 2;
-    text-align: center;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 0 auto 25px auto;
+    padding: 10px;
 }
 
 div.container > div {
-    background-color: white;
-    padding: 10px 10px 10px 10px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background-color: #ffffff;
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+div.container > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
 
 div.container > div img {
-    width: 100%;  
-    height: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
-    border-radius: 10px;
-    box-sizing: border-box;
-    transition: color 0.3s ease;
+    border-radius: 8px;
+    margin-bottom: 12px;
 }
 
 div.container > div a {
     text-decoration: none;
-    color: black;
+    color: #1a1a1a;
     text-transform: uppercase;
-    font-size: 1.1em;
-    transition: color 0.5s ease;
-}
-
-div.container > div img:hover {
-    transform: scale(1.01);
-    transition: all 0.3s ease;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-weight: bold;
+    font-size: 1em;
+    transition: color 0.3s ease;
+    display: block;
 }
 
 div.container > div a:hover {
-    color: darkgray;
-    transition: color 0.5s ease;
+    color: #2e7d32;
 }
 
-/* div text */
+/* Textové bloky (O mně, Kontakt) */
 div.text {
-    margin: 0 auto;
-    padding: 20px;
+    margin: 0 auto 20px auto;
+    padding: 10px;
 }
 
 div.text > div {
-    background-color: white;
-    padding: 10px 10px 10px 10px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 div.text > div p {
-    text-align: justify;
-    font-size: 1.15em;
-    line-height: 1.5em;
-    margin: 0 auto;
-    padding: 20px;
+    text-align: left;
+    font-size: 1.1em;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+div.text > div p:last-child {
+    margin-bottom: 0;
 }
 
 div.text > div a {
     text-decoration: none;
-    color: black;
+    color: #2e7d32;
     font-weight: bold;
+    transition: opacity 0.3s ease;
 }
 
 div.text > div a:hover {
-    color: darkgray;
+    opacity: 0.75;
+    text-decoration: underline;
 }
 
-/* div list */
+/* Sociální sítě */
 div.list {
-    padding: 0 20px 10px 20px;
+    padding: 10px;
 }
 
 div.list > ul {
-    padding: 20px 0 20px;
+    padding: 20px;
     list-style-type: none;
     display: flex;
     align-items: center;
     justify-content: space-around;
-    position: relative;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    flex-wrap: wrap;
+    gap: 15px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 div.list > ul a {
     text-decoration: none;
-    color: black;
     text-transform: uppercase;
     font-weight: bold;
-    font-size: 1.7em;
-    margin: 10px 25px 10px 25px;
-    padding: 10px 20px 10px 20px;
-    display: flex;
+    font-size: 1.4em;
+    padding: 12px 24px;
+    border-radius: 10px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: inline-block;
 }
 
 div.list > ul li a#dc {
-    text-decoration: none;
-    color: blue;
+    color: #5865F2;
 }
 
 div.list > ul li a#ig {
-    text-decoration: none;
-    color: purple;
+    color: #E1306C;
 }
 
 div.list > ul li a#yt {
-    text-decoration: none;
-    color: red;
+    color: #FF0000;
 }
 
 div.list > ul li a:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-    border-radius: 10px;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* footer */
+/* Patička */
 footer {
-    color: black;
-    background-color: white;
+    color: #1a1a1a;
+    background-color: rgba(255, 255, 255, 0.96);
     text-align: center;
-    padding: 20px;
-    position: relative;
-    bottom: 0;
-    width: 50%;
-    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+    padding: 18px;
+    width: 100%;
+    max-width: 960px;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.15);
     text-transform: uppercase;
     font-weight: bold;
-    font-size: 0.8em;
-    margin: 0 auto;   
-    border-radius: 10px;
-    margin-top: 20px;
+    font-size: 0.85em;
+    margin: 20px auto 0 auto;
+    border-radius: 12px;
+}
+
+/* Responzivita pro tablety a mobily */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 15px;
+        gap: 10px;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    nav ul a {
+        font-size: 0.95em;
+        padding: 8px 12px;
+    }
+
+    article {
+        padding: 15px;
+    }
+
+    div.container {
+        grid-template-columns: 1fr;
+    }
+
+    div.list > ul {
+        flex-direction: column;
+    }
 }
